@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Athlete.K{% endblock %}</title>
+<meta name="description" content="Athlete.K — precise calorie, macro and meal planning for people who train.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+<!-- Bootstrap 5 -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Athlete.K styles -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="ak-nav navbar navbar-expand-md">
+  <div class="container">
+    <a class="ak-brand navbar-brand" href="{{ url_for('index') }}">
+      <span class="ak-brand-mark">K</span>Athlete<span class="ak-brand-dot">.K</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#akNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="akNav">
+      <ul class="navbar-nav ms-auto align-items-md-center gap-md-2">
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}#how-it-works">How it works</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}#why-athlete-k">Why Athlete.K</a></li>
+        <li class="nav-item">
+          <a class="ak-btn ak-btn-accent ms-md-2" href="{{ url_for('calculator') }}">Get my plan</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="container mt-4">
+      <div class="ak-alert">
+        <ul class="mb-0">
+          {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+  {% endif %}
+{% endwith %}
+
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="ak-footer">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <span class="ak-brand ak-brand-sm">
+        <span class="ak-brand-mark">K</span>Athlete<span class="ak-brand-dot">.K</span>
+      </span>
+      <p class="ak-footer-note mb-0">Built on Mifflin-St Jeor &amp; verified food-composition data. Not medical advice.</p>
+      <span class="ak-footer-note">&copy; {{ 2026 }} Athlete.K</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block scripts %}{% endblock %}
+<footer>
+  <p>
+    Developed by <a href="https://www.instagram.com/_khaled_mo7md?igsh=cjF1a2FxNnhkbjM1" target="_blank" rel="noopener noreferrer">Khaled Mohamed</a>
+  </p>
+</footer>
+</body>
+</html>

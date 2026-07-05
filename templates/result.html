@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+{% block title %}Your Plan — Athlete.K{% endblock %}
+
+{% block content %}
+<section class="ak-results-wrap">
+  <div class="container">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+      <div>
+        <span class="ak-eyebrow">{{ goal_label.upper() }} PLAN</span>
+        <h1 class="mt-2" style="font-size: clamp(1.8rem, 4vw, 2.3rem);">Your daily numbers</h1>
+        <p class="ak-text-muted mb-0">
+          {{ gender }}, {{ age }} yrs · {{ height|round(0, 'floor')|int }} cm · {{ weight }} kg · {{ activity_label }}
+        </p>
+      </div>
+      <div class="d-flex gap-2">
+        <a href="{{ url_for('calculator') }}" class="ak-btn ak-btn-outline">Edit stats</a>
+        <button onclick="window.print()" class="ak-btn ak-btn-accent">Print plan</button>
+      </div>
+    </div>
+
+    <!-- Core metrics -->
+    <div class="ak-summary-grid mb-4">
+      <div class="ak-metric">
+        <div class="ak-metric-label">BMI</div>
+        <div class="ak-metric-value">{{ "%.1f"|format(bmi) }}</div>
+        <span class="ak-metric-tag">{{ bmi_category }}</span>
+      </div>
+      <div class="ak-metric">
+        <div class="ak-metric-label">BMR</div>
+        <div class="ak-metric-value">{{ bmr|round|int }}<span class="ak-metric-unit"> kcal</span></div>
+      </div>
+      <div class="ak-metric">
+        <div class="ak-metric-label">TDEE</div>
+        <div class="ak-metric-value">{{ tdee|round|int }}<span class="ak-metric-unit"> kcal</span></div>
+      </div>
+      <div class="ak-metric">
+        <div class="ak-metric-label">Daily protein</div>
+        <div class="ak-metric-value">{{ protein_target|round|int }}<span class="ak-metric-unit"> g</span></div>
+      </div>
+    </div>
+
+    <!-- Macro rings -->
+    <div class="ak-card mb-5">
+      <h3 class="mb-4" style="font-size:1.1rem;">Plan vs. targets</h3>
+      <div class="ak-ring-row">
+        {% set dt = meal_plan.daily_totals %}
+        {% set tg = meal_plan.targets %}
+        {% set ring_defs = [
+          ("Calories", dt.calories, tg.calories, "#34d399", "kcal"),
+          ("Protein", dt.protein, tg.protein, "#5aa9e6", "g"),
+          ("Carbs", dt.carbs, tg.carbs, "#f2b84b", "g"),
+          ("Fat", dt.fat, tg.fat, "#f2765a", "g")
+        ] %}
+        {% for name, value, target, color, unit in ring_defs %}
+        {% set pct = (value / target * 100) if target > 0 else 0 %}
+        {% set pct_clamped = pct if pct <= 100 else 100 %}
+        <div class="ak-ring-item">
+          <div class="ak-ring-figure">
+            <svg viewBox="0 0 120 120" class="ak-ring-svg">
+              <circle cx="60" cy="60" r="52" class="ak-ring-track"></circle>
+              <circle cx="60" cy="60" r="52" class="ak-ring-progress ak-js-ring"
+                stroke="{{ color }}"
+                stroke-dasharray="326.7"
+                stroke-dashoffset="326.7"
+                data-pct="{{ pct_clamped }}"></circle>
+            </svg>
+            <div class="ak-ring-value">
+              <strong>{{ value|round|int }}</strong>
+              <span>/ {{ target|round|int }} {{ unit }}</span>
+            </div>
+          </div>
+          <div class="ak-ring-name"><span class="dot" style="background:{{ color }}"></span>{{ name }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- Meal plan -->
+      <div class="col-lg-8">
+        {% for meal_name in meal_order %}
+        {% set meal = meal_plan.meals[meal_name] %}
+        <div class="ak-card ak-meal-card">
+          <div class="ak-meal-head">
+            <h3>{{ meal_name }}</h3>
+            <span class="ak-meal-kcal">{{ meal.totals.calories|round|int }} kcal</span>
+          </div>
+          <div class="table-responsive">
+            <table class="ak-food-table">
+              <thead>
+                <tr>
+                  <th>Food</th>
+                  <th>Serving</th>
+                  <th class="num">Cal</th>
+                  <th class="num">Protein</th>
+                  <th class="num">Carbs</th>
+                  <th class="num">Fat</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in meal['items'] %}
+                <tr>
+                  <td class="ak-food-name">{{ item.name }}</td>
+                  <td class="ak-food-serving">{{ item.serving }}</td>
+                  <td class="num">{{ item.calories|round|int }}</td>
+                  <td class="num">{{ "%.1f"|format(item.protein) }}g</td>
+                  <td class="num">{{ "%.1f"|format(item.carbs) }}g</td>
+                  <td class="num">{{ "%.1f"|format(item.fat) }}g</td>
+                </tr>
+                {% endfor %}
+                <tr class="ak-meal-total-row">
+                  <td class="ak-food-name">Meal total</td>
+                  <td></td>
+                  <td class="num">{{ meal.totals.calories|round|int }}</td>
+                  <td class="num">{{ "%.1f"|format(meal.totals.protein) }}g</td>
+                  <td class="num">{{ "%.1f"|format(meal.totals.carbs) }}g</td>
+                  <td class="num">{{ "%.1f"|format(meal.totals.fat) }}g</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- Totals sidebar -->
+      <div class="col-lg-4">
+        <div class="ak-card ak-totals-panel">
+          <h3 class="mb-4" style="font-size:1.1rem;">Daily totals</h3>
+
+          {% set bar_defs = [
+            ("Calories", dt.calories, tg.calories, "calories", "kcal"),
+            ("Protein", dt.protein, tg.protein, "protein", "g"),
+            ("Carbs", dt.carbs, tg.carbs, "carbs", "g"),
+            ("Fat", dt.fat, tg.fat, "fat", "g")
+          ] %}
+          {% for name, value, target, css_key, unit in bar_defs %}
+          {% set pct = (value / target * 100) if target > 0 else 0 %}
+          {% set pct_clamped = pct if pct <= 100 else 100 %}
+          <div class="ak-bar-row">
+            <div class="ak-bar-top">
+              <span>{{ name }}</span>
+              <span><strong>{{ value|round|int }}</strong> / {{ target|round|int }} {{ unit }}</span>
+            </div>
+            <div class="ak-bar-track">
+              <div class="ak-bar-fill {{ css_key }} ak-js-bar" data-pct="{{ pct_clamped }}"></div>
+            </div>
+          </div>
+          {% endfor %}
+
+          <hr style="border-color: var(--ak-border-soft); margin: 1.5rem 0;">
+
+          <h4 class="mb-2" style="font-size:0.92rem; color: var(--ak-text-muted); font-weight:600;">Generated vs. target</h4>
+          {% for label, key, unit in [("Calories", "calories", "kcal"), ("Protein", "protein", "g"), ("Carbs", "carbs", "g"), ("Fat", "fat", "g")] %}
+          {% set diff = dt[key] - tg[key] %}
+          <div class="ak-vs-target">
+            <span>{{ label }}</span>
+            <span class="{{ 'diff-pos' if diff >= 0 else 'diff-neg' }}">
+              {{ "%+.0f"|format(diff) }} {{ unit }}
+            </span>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    // Animate macro rings
+    document.querySelectorAll('.ak-js-ring').forEach(ring => {
+      const pct = parseFloat(ring.dataset.pct) || 0;
+      const circumference = 2 * Math.PI * 52;
+      requestAnimationFrame(() => {
+        ring.style.strokeDashoffset = circumference * (1 - pct / 100);
+      });
+    });
+    // Animate linear bars
+    document.querySelectorAll('.ak-js-bar').forEach(bar => {
+      const pct = parseFloat(bar.dataset.pct) || 0;
+      requestAnimationFrame(() => {
+        bar.style.width = pct + '%';
+      });
+    });
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+{% block title %}Athlete.K — Precision Nutrition for People Who Train{% endblock %}
+
+{% block content %}
+
+<section class="ak-hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="ak-eyebrow">BMR · TDEE · MACROS · MEAL PLANS</span>
+        <h1 class="ak-hero-title mt-3">
+          Know exactly<br>what to <span class="ak-accent-text">eat today.</span>
+        </h1>
+        <p class="ak-hero-lede">
+          Athlete.K turns your stats into a real daily meal plan — calories and protein
+          calculated with the Mifflin-St Jeor formula, then translated into actual food:
+          breakfast, snacks, lunch and dinner, gram by gram.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="{{ url_for('calculator') }}" class="ak-btn ak-btn-accent ak-btn-lg">Build my plan</a>
+          <a href="#how-it-works" class="ak-btn ak-btn-outline ak-btn-lg">See how it works</a>
+        </div>
+
+        <div class="ak-stat-strip">
+          <div>
+            <span class="ak-stat-num">5</span>
+            <div class="ak-stat-label">Meals planned</div>
+          </div>
+          <div>
+            <span class="ak-stat-num">32</span>
+            <div class="ak-stat-label">Whole foods in the engine</div>
+          </div>
+          <div>
+            <span class="ak-stat-num">3</span>
+            <div class="ak-stat-label">Goals: bulk, cut, maintain</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6 ak-hero-visual">
+        <div class="ak-ring-card">
+          <svg viewBox="0 0 200 200" width="100%" style="max-width:320px;">
+            <circle cx="100" cy="100" r="88" class="ak-ring-track"></circle>
+            <circle cx="100" cy="100" r="88" class="ak-ring-progress" id="heroRingCal"
+              stroke="#34d399" stroke-dasharray="553" stroke-dashoffset="553"></circle>
+            <circle cx="100" cy="100" r="70" class="ak-ring-track"></circle>
+            <circle cx="100" cy="100" r="70" class="ak-ring-progress" id="heroRingPro"
+              stroke="#5aa9e6" stroke-dasharray="440" stroke-dashoffset="440"></circle>
+            <circle cx="100" cy="100" r="52" class="ak-ring-track"></circle>
+            <circle cx="100" cy="100" r="52" class="ak-ring-progress" id="heroRingCarb"
+              stroke="#f2b84b" stroke-dasharray="327" stroke-dashoffset="327"></circle>
+          </svg>
+          <div class="ak-ring-center">
+            <span class="ak-ring-num">2,480</span>
+            <span class="ak-ring-label">kcal / day</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ak-section ak-section-alt" id="why-athlete-k">
+  <div class="container">
+    <div class="ak-section-head">
+      <span class="ak-eyebrow">WHY ATHLETE.K</span>
+      <h2 class="ak-section-title mt-2">Not another calorie guess.</h2>
+      <p class="ak-section-sub mt-3">
+        Most calculators stop at a number. Athlete.K takes that number and turns it into
+        a plate — the food, the quantity, and the macros, five times a day.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="ak-feature">
+          <div class="ak-feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="ak-w-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18a4 4 0 014 4v2a4 4 0 01-4 4m0-10a4 4 0 00-4 4v2a4 4 0 004 4m0 0v6"/></svg>
+          </div>
+          <h3>Precise BMR &amp; TDEE</h3>
+          <p>Mifflin-St Jeor equation, adjusted for your exact activity level.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="ak-feature">
+          <div class="ak-feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="ak-w-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <h3>Goal-tuned macros</h3>
+          <p>Protein, carb and fat targets that shift with your goal — bulk, cut or maintain.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="ak-feature">
+          <div class="ak-feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="ak-w-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </div>
+          <h3>Real meal plans</h3>
+          <p>Breakfast through dinner, built from whole foods with exact gram servings.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="ak-feature">
+          <div class="ak-feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="ak-w-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/></svg>
+          </div>
+          <h3>Instant results</h3>
+          <p>No sign-up, no tracking history required — enter your stats, get your plan.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ak-section" id="how-it-works">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <span class="ak-eyebrow">HOW IT WORKS</span>
+        <h2 class="ak-section-title mt-2">Four inputs. One complete day of eating.</h2>
+        <p class="ak-section-sub mt-3">
+          Pick the goal that matches where you're headed:
+        </p>
+        <div class="d-flex flex-column gap-2 mt-3">
+          <span class="ak-goal-pill"><span class="dot"></span> Bulking — calorie surplus, higher carbs</span>
+          <span class="ak-goal-pill"><span class="dot" style="background:var(--ak-coral)"></span> Cutting — calorie deficit, higher protein</span>
+          <span class="ak-goal-pill"><span class="dot" style="background:var(--ak-blue)"></span> Maintenance — balanced macros</span>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="ak-panel p-4 p-md-5">
+          <div class="ak-step">
+            <div class="ak-step-num">01</div>
+            <div>
+              <h4>Enter your stats</h4>
+              <p>Age, gender, height, weight and weekly activity level.</p>
+            </div>
+          </div>
+          <div class="ak-step">
+            <div class="ak-step-num">02</div>
+            <div>
+              <h4>Choose your goal</h4>
+              <p>Bulking, cutting, or maintenance — this sets your calorie and macro split.</p>
+            </div>
+          </div>
+          <div class="ak-step">
+            <div class="ak-step-num">03</div>
+            <div>
+              <h4>Get your numbers</h4>
+              <p>BMI, BMR, TDEE and your daily protein target, calculated instantly.</p>
+            </div>
+          </div>
+          <div class="ak-step">
+            <div class="ak-step-num">04</div>
+            <div>
+              <h4>Follow your meal plan</h4>
+              <p>Five meals, real foods, exact quantities — mapped to your targets.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ak-cta ak-section-alt">
+  <div class="container">
+    <h2>Ready to see your plan?</h2>
+    <p>Takes less than a minute. No account needed.</p>
+    <a href="{{ url_for('calculator') }}" class="ak-btn ak-btn-accent ak-btn-lg">Build my plan</a>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Animate the hero rings once on load.
+  window.addEventListener('DOMContentLoaded', () => {
+    requestAnimationFrame(() => {
+      document.getElementById('heroRingCal').style.strokeDashoffset = 553 * (1 - 0.92);
+      document.getElementById('heroRingPro').style.strokeDashoffset = 440 * (1 - 0.78);
+      document.getElementById('heroRingCarb').style.strokeDashoffset = 327 * (1 - 0.65);
+    });
+  });
+</script>
+{% endblock %}

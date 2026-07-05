@@ -1,0 +1,577 @@
+/* ============================================================
+   Athlete.K — Design System
+   Dark, high-contrast, data-forward fitness UI.
+   ============================================================ */
+
+:root {
+  /* Palette */
+  --ak-bg:        #0a0f0c;
+  --ak-bg-alt:    #0e1512;
+  --ak-surface:   #131b17;
+  --ak-surface-2: #182019;
+  --ak-border:    #223028;
+  --ak-border-soft: #1a241e;
+
+  --ak-text:       #eef4f0;
+  --ak-text-muted: #8ea59a;
+  --ak-text-faint: #5d7269;
+
+  --ak-green:       #34d399;
+  --ak-green-bright:#7cf5c2;
+  --ak-green-deep:  #0f8f5f;
+  --ak-green-dim:   rgba(52, 211, 153, 0.12);
+
+  --ak-amber:  #f2b84b;
+  --ak-blue:   #5aa9e6;
+  --ak-coral:  #f2765a;
+
+  --ak-radius-sm: 8px;
+  --ak-radius: 14px;
+  --ak-radius-lg: 22px;
+
+  --ak-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.6);
+
+  --ak-font-display: 'Space Grotesk', 'Inter', sans-serif;
+  --ak-font-body: 'Inter', -apple-system, sans-serif;
+  --ak-font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--ak-bg);
+  background-image:
+    radial-gradient(ellipse 900px 500px at 15% -10%, rgba(52, 211, 153, 0.10), transparent 60%),
+    radial-gradient(ellipse 700px 500px at 100% 10%, rgba(52, 211, 153, 0.05), transparent 60%);
+  color: var(--ak-text);
+  font-family: var(--ak-font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+::selection { background: var(--ak-green); color: #05130d; }
+
+a { color: var(--ak-green-bright); text-decoration: none; }
+a:hover { color: var(--ak-green); }
+
+h1, h2, h3, h4, .ak-display {
+  font-family: var(--ak-font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ak-text);
+}
+
+.ak-eyebrow {
+  font-family: var(--ak-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ak-green-bright);
+}
+
+.ak-mono { font-family: var(--ak-font-mono); }
+
+/* ---------- Nav ---------- */
+.ak-nav {
+  padding: 1.1rem 0;
+  background: rgba(10, 15, 12, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--ak-border-soft);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.ak-brand {
+  font-family: var(--ak-font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--ak-text) !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.ak-brand-sm { font-size: 1.05rem; }
+
+.ak-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: linear-gradient(145deg, var(--ak-green), var(--ak-green-deep));
+  color: #04140c;
+  font-weight: 700;
+  font-size: 1rem;
+}
+.ak-brand-dot { color: var(--ak-green-bright); }
+
+.ak-nav .nav-link {
+  color: var(--ak-text-muted);
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding: 0.5rem 0.9rem;
+}
+.ak-nav .nav-link:hover { color: var(--ak-text); }
+
+/* ---------- Buttons ---------- */
+.ak-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+.ak-btn-accent {
+  background: var(--ak-green);
+  color: #04140c !important;
+  box-shadow: 0 10px 30px -10px rgba(52, 211, 153, 0.55);
+}
+.ak-btn-accent:hover { background: var(--ak-green-bright); transform: translateY(-1px); }
+
+.ak-btn-outline {
+  background: transparent;
+  color: var(--ak-text) !important;
+  border-color: var(--ak-border);
+}
+.ak-btn-outline:hover { border-color: var(--ak-green); color: var(--ak-green-bright) !important; }
+
+.ak-btn-lg { padding: 0.95rem 2.1rem; font-size: 1.02rem; }
+.ak-btn-block { width: 100%; }
+
+/* ---------- Cards / surfaces ---------- */
+.ak-card {
+  background: var(--ak-surface);
+  border: 1px solid var(--ak-border-soft);
+  border-radius: var(--ak-radius);
+  padding: 1.75rem;
+}
+.ak-card-lg { border-radius: var(--ak-radius-lg); padding: 2.25rem; }
+
+.ak-panel {
+  background: linear-gradient(180deg, var(--ak-surface-2), var(--ak-surface));
+  border: 1px solid var(--ak-border);
+  border-radius: var(--ak-radius-lg);
+}
+
+/* ---------- Alerts ---------- */
+.ak-alert {
+  background: rgba(242, 118, 90, 0.1);
+  border: 1px solid rgba(242, 118, 90, 0.35);
+  color: #ffd8cc;
+  border-radius: var(--ak-radius-sm);
+  padding: 1rem 1.25rem;
+  font-size: 0.92rem;
+}
+.ak-alert ul { padding-left: 1.1rem; }
+
+/* ============================================================
+   Landing page
+   ============================================================ */
+
+.ak-hero {
+  padding: 5.5rem 0 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.ak-hero-title {
+  font-size: clamp(2.4rem, 5vw, 3.9rem);
+  line-height: 1.05;
+  margin-bottom: 1.25rem;
+}
+.ak-hero-title .ak-accent-text { color: var(--ak-green-bright); }
+
+.ak-hero-lede {
+  color: var(--ak-text-muted);
+  font-size: 1.15rem;
+  max-width: 34rem;
+  margin-bottom: 2.25rem;
+}
+
+.ak-stat-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--ak-border-soft);
+}
+.ak-stat-num {
+  font-family: var(--ak-font-mono);
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: var(--ak-text);
+}
+.ak-stat-label {
+  color: var(--ak-text-faint);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Hero ring visual */
+.ak-hero-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ak-ring-card {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 40%, rgba(52,211,153,0.14), transparent 65%);
+}
+
+.ak-ring-center {
+  position: absolute;
+  text-align: center;
+}
+.ak-ring-center .ak-ring-num {
+  font-family: var(--ak-font-mono);
+  font-size: 2.6rem;
+  font-weight: 600;
+  color: var(--ak-text);
+  display: block;
+}
+.ak-ring-center .ak-ring-label {
+  color: var(--ak-text-muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Feature grid */
+.ak-section { padding: 5rem 0; }
+.ak-section-alt { background: var(--ak-bg-alt); border-top: 1px solid var(--ak-border-soft); border-bottom: 1px solid var(--ak-border-soft); }
+
+.ak-section-head { max-width: 40rem; margin-bottom: 3rem; }
+.ak-section-title { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+.ak-section-sub { color: var(--ak-text-muted); font-size: 1.05rem; }
+
+.ak-feature {
+  background: var(--ak-surface);
+  border: 1px solid var(--ak-border-soft);
+  border-radius: var(--ak-radius);
+  padding: 1.9rem;
+  height: 100%;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.ak-feature:hover { border-color: var(--ak-green-deep); transform: translateY(-3px); }
+
+.ak-feature-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--ak-green-dim);
+  color: var(--ak-green-bright);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.1rem;
+}
+
+.ak-feature h3 { font-size: 1.08rem; margin-bottom: 0.5rem; }
+.ak-feature p { color: var(--ak-text-muted); font-size: 0.92rem; margin-bottom: 0; }
+
+/* How it works */
+.ak-step {
+  display: flex;
+  gap: 1.25rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--ak-border-soft);
+}
+.ak-step:last-child { border-bottom: none; }
+.ak-step-num {
+  font-family: var(--ak-font-mono);
+  color: var(--ak-green-bright);
+  font-size: 1rem;
+  flex: 0 0 auto;
+  width: 2.4rem;
+}
+.ak-step h4 { font-size: 1.02rem; margin-bottom: 0.35rem; }
+.ak-step p { color: var(--ak-text-muted); margin-bottom: 0; font-size: 0.92rem; }
+
+/* Goal pill preview on landing */
+.ak-goal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--ak-border);
+  font-size: 0.85rem;
+  color: var(--ak-text-muted);
+}
+.ak-goal-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ak-green); }
+
+/* CTA band */
+.ak-cta {
+  text-align: center;
+  padding: 5rem 0;
+}
+.ak-cta h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin-bottom: 1rem; }
+.ak-cta p { color: var(--ak-text-muted); margin-bottom: 2rem; }
+
+/* ============================================================
+   Calculator
+   ============================================================ */
+
+.ak-calc-wrap { padding: 4rem 0 6rem; }
+
+.ak-calc-head { margin-bottom: 2.5rem; }
+
+.ak-form-label {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ak-text-muted);
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.form-control, .form-select {
+  background: var(--ak-bg-alt);
+  border: 1px solid var(--ak-border);
+  color: var(--ak-text);
+  border-radius: var(--ak-radius-sm);
+  padding: 0.72rem 1rem;
+  font-size: 0.98rem;
+}
+.form-control:focus, .form-select:focus {
+  background: var(--ak-bg-alt);
+  border-color: var(--ak-green);
+  box-shadow: 0 0 0 3px var(--ak-green-dim);
+  color: var(--ak-text);
+}
+.form-control::placeholder { color: var(--ak-text-faint); }
+.form-select option { background: var(--ak-surface); }
+
+/* Gender / goal / activity segmented choice cards */
+.ak-choice-input { position: absolute; opacity: 0; pointer-events: none; }
+
+.ak-choice-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--ak-border);
+  border-radius: var(--ak-radius-sm);
+  background: var(--ak-bg-alt);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  height: 100%;
+}
+.ak-choice-card .ak-choice-title { font-weight: 600; font-size: 0.95rem; color: var(--ak-text); }
+.ak-choice-card .ak-choice-sub { font-size: 0.8rem; color: var(--ak-text-muted); }
+
+.ak-choice-input:checked + .ak-choice-card {
+  border-color: var(--ak-green);
+  background: var(--ak-green-dim);
+}
+.ak-choice-input:focus-visible + .ak-choice-card {
+  outline: 2px solid var(--ak-green);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   Results page
+   ============================================================ */
+
+.ak-results-wrap { padding: 3rem 0 6rem; }
+
+.ak-summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+@media (max-width: 767px) { .ak-summary-grid { grid-template-columns: repeat(2, 1fr); } }
+
+.ak-metric {
+  background: var(--ak-surface);
+  border: 1px solid var(--ak-border-soft);
+  border-radius: var(--ak-radius);
+  padding: 1.4rem 1.3rem;
+}
+.ak-metric-label {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ak-text-faint);
+  margin-bottom: 0.4rem;
+}
+.ak-metric-value {
+  font-family: var(--ak-font-mono);
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: var(--ak-text);
+}
+.ak-metric-unit { font-size: 0.95rem; color: var(--ak-text-muted); font-weight: 500; }
+.ak-metric-tag {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.74rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: var(--ak-green-dim);
+  color: var(--ak-green-bright);
+}
+
+/* Macro rings */
+.ak-ring-row { display: flex; flex-wrap: wrap; gap: 1.75rem; justify-content: space-between; }
+.ak-ring-item { display: flex; flex-direction: column; align-items: center; gap: 0.7rem; flex: 1 1 140px; }
+
+.ak-ring-svg { width: 128px; height: 128px; }
+.ak-ring-track { fill: none; stroke: var(--ak-border); stroke-width: 9; }
+.ak-ring-progress {
+  fill: none;
+  stroke-width: 9;
+  stroke-linecap: round;
+  transform-origin: 50% 50%;
+  transform: rotate(-90deg);
+  transition: stroke-dashoffset 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ak-ring-figure { position: relative; width: 128px; height: 128px; }
+.ak-ring-figure .ak-ring-value {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+.ak-ring-figure .ak-ring-value strong {
+  font-family: var(--ak-font-mono);
+  font-size: 1.05rem;
+  color: var(--ak-text);
+}
+.ak-ring-figure .ak-ring-value span {
+  font-size: 0.68rem;
+  color: var(--ak-text-faint);
+}
+.ak-ring-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ak-text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.ak-ring-name .dot { width: 7px; height: 7px; border-radius: 50%; }
+
+/* Linear macro bars (used inside meal cards + totals) */
+.ak-bar-row { margin-bottom: 0.85rem; }
+.ak-bar-row:last-child { margin-bottom: 0; }
+.ak-bar-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--ak-text-muted);
+  margin-bottom: 0.35rem;
+}
+.ak-bar-top strong { color: var(--ak-text); font-family: var(--ak-font-mono); font-weight: 600; }
+.ak-bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ak-bg-alt);
+  border: 1px solid var(--ak-border-soft);
+  overflow: hidden;
+}
+.ak-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  width: 0%;
+  transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ak-bar-fill.calories { background: linear-gradient(90deg, var(--ak-green-deep), var(--ak-green)); }
+.ak-bar-fill.protein { background: linear-gradient(90deg, #1d7ab8, var(--ak-blue)); }
+.ak-bar-fill.carbs { background: linear-gradient(90deg, #c98f2c, var(--ak-amber)); }
+.ak-bar-fill.fat { background: linear-gradient(90deg, #c1543a, var(--ak-coral)); }
+
+/* Meal cards */
+.ak-meal-card { margin-bottom: 1.5rem; }
+.ak-meal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--ak-border-soft);
+}
+.ak-meal-head h3 { font-size: 1.15rem; margin-bottom: 0; }
+.ak-meal-head .ak-meal-kcal { font-family: var(--ak-font-mono); color: var(--ak-green-bright); font-size: 1.05rem; }
+
+.ak-food-table { width: 100%; font-size: 0.9rem; }
+.ak-food-table th {
+  text-align: left;
+  color: var(--ak-text-faint);
+  font-weight: 600;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--ak-border-soft);
+}
+.ak-food-table td {
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--ak-border-soft);
+  color: var(--ak-text);
+  vertical-align: middle;
+}
+.ak-food-table tr:last-child td { border-bottom: none; }
+.ak-food-table td.ak-food-name { font-weight: 500; }
+.ak-food-table td.ak-food-serving { color: var(--ak-text-muted); }
+.ak-food-table td.num { font-family: var(--ak-font-mono); text-align: right; }
+.ak-food-table th.num { text-align: right; }
+
+.ak-meal-total-row td {
+  border-top: 1px solid var(--ak-border);
+  border-bottom: none !important;
+  font-weight: 600;
+  padding-top: 0.75rem;
+}
+.ak-meal-total-row td.ak-food-name { color: var(--ak-green-bright); }
+
+/* Daily totals panel */
+.ak-totals-panel { position: sticky; top: 6.5rem; }
+
+.ak-vs-target {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--ak-border-soft);
+}
+.ak-vs-target:last-child { border-bottom: none; }
+.ak-vs-target .diff-pos { color: var(--ak-green-bright); }
+.ak-vs-target .diff-neg { color: var(--ak-coral); }
+
+/* Print-friendly tweak */
+@media print {
+  .ak-nav, .ak-footer, .ak-btn { display: none !important; }
+  body { background: #fff; color: #000; }
+}
+
+/* Utility */
+.ak-text-muted { color: var(--ak-text-muted) !important; }
+.ak-w-icon { width: 20px; height: 20px; }
+
+/* ---------- Footer ---------- */
+.ak-footer {
+  border-top: 1px solid var(--ak-border-soft);
+  padding: 2.25rem 0;
+  margin-top: 2rem;
+}
+.ak-footer-note { color: var(--ak-text-faint); font-size: 0.82rem; }
